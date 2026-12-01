@@ -274,6 +274,7 @@ public extension GitLab {
             case blocked
             case deactivated
             case ldapBlocked = "ldap_blocked"
+            case blockedPendingApproval = "blocked_pending_approval"
         }
 
         public let avatarUrl: String?
