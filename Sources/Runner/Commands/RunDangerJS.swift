@@ -59,7 +59,7 @@ func runDangerJSCommandToRunDangerSwift(_ command: DangerCommand, logger: Logger
         dangerSwiftCommand = firstArg
     }
 
-    proc.arguments = [command.rawValue, "--process", dangerSwiftCommand, "--passURLForDSL"] + unusedArgs
+    proc.arguments = [command.rawValue, "--process", dangerSwiftCommand, "--passURLForDSL"] + DangerJSArguments.normalized(unusedArgs)
 
     let standardOutput = FileHandle.standardOutput
     proc.standardOutput = standardOutput
