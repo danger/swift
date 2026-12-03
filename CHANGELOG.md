@@ -13,6 +13,8 @@
 
 ## Master
 
+- Fixed `--fail-on-errors` having no effect: Danger JS reads only `--failOnErrors`, so the build passed with exit code 0 when there were fails. Danger Swift now sends `--fail-on-errors` to Danger JS as `--failOnErrors`. [@Stiven-Gjekaj][] - [#645](https://github.com/danger/swift/issues/645)
+
 ## 3.23.1
 
 - Fix searchpath on make install on Xcode 27 [@417-72KI][] - [#670](https://github.com/danger/swift/pull/670)
@@ -650,3 +652,4 @@ This release also includes:
 [@gsl-anthonymerle]: https://github.com/gsl-anthonymerle
 [@tahirmt]: https://github.com/tahirmt
 [@DylanBettermannDD]: https://github.com/DylanBettermannDD
+[@Stiven-Gjekaj]: https://github.com/Stiven-Gjekaj
