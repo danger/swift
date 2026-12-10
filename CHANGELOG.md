@@ -13,6 +13,7 @@
 
 ## Master
 
+- Fix: `Git.Commit.Author.email` may be `nil` [@nu11waredev][] - [#676](https://github.com/danger/swift/pull/676)
 - Fix: `GitLab.MergeRequest.changesCount` may be `nil` [@nu11waredev][] - [#677](https://github.com/danger/swift/pull/677)
 
 ## 3.23.1
