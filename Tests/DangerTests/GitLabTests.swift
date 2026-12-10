@@ -104,4 +104,10 @@ final class GitLabTests: XCTestCase {
 
         XCTAssertNil(gitLab?.mergeRequest.milestone?.dueDate)
     }
+
+    func testMergeRequestWithoutChangesCount() {
+        let json = DSLGitLabJSON.replacingOccurrences(of: #""changes_count": "1""#, with: #""changes_count": null"#)
+
+        XCTAssertNil(parseDangerDSL(with: json).gitLab.mergeRequest.changesCount)
+    }
 }
