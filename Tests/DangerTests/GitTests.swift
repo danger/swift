@@ -7,6 +7,14 @@ import XCTest
 final class GitTests: XCTestCase {
     private var git: Git { githubFixtureDSL.git }
 
+    func testDecodesCommitAuthorWithoutEmail() throws {
+        let json = Data(#"{"name": "Ash Furrow", "email": null, "date": "2016-07-26T19:54:16Z"}"#.utf8)
+
+        let author = try JSONDecoder().decode(Git.Commit.Author.self, from: json)
+
+        XCTAssertNil(author.email)
+    }
+
     func testDecodesCommits() {
         XCTAssertEqual(git.commits, [
             Git.Commit(
