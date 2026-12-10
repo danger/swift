@@ -13,6 +13,8 @@
 
 ## Master
 
+- Fix: `GitLab.MergeRequest.changesCount` may be `nil` [@nu11waredev][] - [#677](https://github.com/danger/swift/pull/677)
+
 ## 3.23.1
 
 - Fix searchpath on make install on Xcode 27 [@417-72KI][] - [#670](https://github.com/danger/swift/pull/670)
@@ -650,3 +652,4 @@ This release also includes:
 [@gsl-anthonymerle]: https://github.com/gsl-anthonymerle
 [@tahirmt]: https://github.com/tahirmt
 [@DylanBettermannDD]: https://github.com/DylanBettermannDD
+[@nu11waredev]: https://github.com/nu11waredev
