@@ -14,6 +14,7 @@
 ## Master
 
 - Fixed `--fail-on-errors` having no effect: Danger JS reads only `--failOnErrors`, so the build passed with exit code 0 when there were fails. Danger Swift now sends `--fail-on-errors` to Danger JS as `--failOnErrors`. [@Stiven-Gjekaj][] - [#645](https://github.com/danger/swift/issues/645)
+- Fix: `GitLab.MergeRequest.changesCount` may be `nil` [@nu11waredev][] - [#677](https://github.com/danger/swift/pull/677)
 
 ## 3.23.1
 
@@ -653,3 +654,4 @@ This release also includes:
 [@tahirmt]: https://github.com/tahirmt
 [@DylanBettermannDD]: https://github.com/DylanBettermannDD
 [@Stiven-Gjekaj]: https://github.com/Stiven-Gjekaj
+[@nu11waredev]: https://github.com/nu11waredev
