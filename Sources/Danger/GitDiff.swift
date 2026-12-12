@@ -162,19 +162,25 @@ struct DiffParser {
     private func parseChangesSpan(_ changesSpan: String) -> HunkSpan {
         let dividedSpan = changesSpan.split(separator: " ").map { $0.dropFirst().components(separatedBy: ",") }
         if dividedSpan.count == 2,
-           dividedSpan[0].count == 2,
-           dividedSpan[1].count == 2,
-           let oldLineStart = Int(dividedSpan[0][0]),
-           let oldLineSpan = Int(dividedSpan[0][1]),
-           let newLineStart = Int(dividedSpan[1][0]),
-           let newLineSpan = Int(dividedSpan[1][1])
+           let oldRange = parseLineRange(dividedSpan[0]),
+           let newRange = parseLineRange(dividedSpan[1])
         {
-            return HunkSpan(oldLineStart: oldLineStart,
-                            oldLineSpan: oldLineSpan,
-                            newLineStart: newLineStart,
-                            newLineSpan: newLineSpan)
+            return HunkSpan(oldLineStart: oldRange.start,
+                            oldLineSpan: oldRange.span,
+                            newLineStart: newRange.start,
+                            newLineSpan: newRange.span)
         } else {
             return HunkSpan(oldLineStart: 0, oldLineSpan: 0, newLineStart: 0, newLineSpan: 0)
+        }
+    }
+
+    private func parseLineRange(_ parts: [String]) -> (start: Int, span: Int)? {
+        if parts.count == 1, let start = Int(parts[0]) {
+            return (start, 1)
+        } else if parts.count == 2, let start = Int(parts[0]), let span = Int(parts[1]) {
+            return (start, span)
+        } else {
+            return nil
         }
     }
 }
