@@ -126,6 +126,30 @@ final class GitDiffTests: XCTestCase {
         ]))
     }
 
+    func testParsesSingleLineHunkSpans() {
+        let singleLineDiff = """
+        diff --git a/SingleLine.swift b/SingleLine.swift
+        index 1111111..2222222 100644
+        --- a/SingleLine.swift
+        +++ b/SingleLine.swift
+        @@ -1 +1 @@
+        -let a = 1
+        +let a = 2
+        """
+        let parsed = DiffParser().parse(singleLineDiff)
+        XCTAssertEqual(parsed, [
+            FileDiff(
+                parsedHeader: .init(filePath: "SingleLine.swift", change: .modified),
+                hunks: [
+                    .init(oldLineStart: 1, oldLineSpan: 1, newLineStart: 1, newLineSpan: 1, lines: [
+                        FileDiff.Line(text: "let a = 1", changeType: .removed),
+                        FileDiff.Line(text: "let a = 2", changeType: .added),
+                    ]),
+                ]
+            ),
+        ])
+    }
+
     func testChangeTypeForDeleted() {
         XCTAssertEqual(DiffParser().parse(testDiff)[2].changes, .deleted(deletedLines: [
             "# frozen_string_literal: true",
