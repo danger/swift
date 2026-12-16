@@ -137,7 +137,11 @@ struct DiffParser {
         (0 ..< hunks.count / 2).compactMap { index -> FileDiff.Hunk? in
             let changesSpan = hunks[index * 2]
             let changes = hunks[index * 2 + 1]
-            let lines = changes.components(separatedBy: "\n").dropFirst().filter { !$0.isEmpty }.map(parseLine)
+            let lines = changes.components(separatedBy: "\n")
+                .dropFirst()
+                // Lines starting with a backslash are git's "\ No newline at end of file" markers
+                .filter { !$0.isEmpty && !$0.hasPrefix("\\") }
+                .map(parseLine)
             let parsedChanges = parseChangesSpan(changesSpan)
 
             return FileDiff.Hunk(oldLineStart: parsedChanges.oldLineStart,

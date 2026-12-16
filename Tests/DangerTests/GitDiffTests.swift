@@ -150,6 +150,65 @@ final class GitDiffTests: XCTestCase {
         ])
     }
 
+    func testIgnoresNoNewlineAtEndOfFileMarker() {
+        let diff = #"""
+        diff --git a/Created.json b/Created.json
+        new file mode 100644
+        index 0000000..1111111
+        --- /dev/null
+        +++ b/Created.json
+        @@ -0,0 +1,2 @@
+        +{
+        +}
+        \ No newline at end of file
+        diff --git a/Modified.json b/Modified.json
+        index 1111111..2222222 100644
+        --- a/Modified.json
+        +++ b/Modified.json
+        @@ -1 +1 @@
+        -[]
+        \ No newline at end of file
+        +{}
+        \ No newline at end of file
+        """#
+
+        XCTAssertEqual(DiffParser().parse(diff).map(\.changes), [
+            .created(addedLines: ["{", "}"]),
+            .modified(hunks: [
+                .init(oldLineStart: 1, oldLineSpan: 1, newLineStart: 1, newLineSpan: 1, lines: [
+                    FileDiff.Line(text: "[]", changeType: .removed),
+                    FileDiff.Line(text: "{}", changeType: .added),
+                ]),
+            ]),
+        ])
+    }
+
+    func testKeepsLinesOfTheFileThatStartWithABackslash() {
+        let diff = #"""
+        diff --git a/Document.tex b/Document.tex
+        index 1111111..2222222 100644
+        --- a/Document.tex
+        +++ b/Document.tex
+        @@ -1,3 +1,3 @@
+         \begin{document}
+        -\old
+        +\new
+         \end{document}
+        \ No newline at end of file
+        """#
+
+        XCTAssertEqual(DiffParser().parse(diff).map(\.changes), [
+            .modified(hunks: [
+                .init(oldLineStart: 1, oldLineSpan: 3, newLineStart: 1, newLineSpan: 3, lines: [
+                    FileDiff.Line(text: #"\begin{document}"#, changeType: .unchanged),
+                    FileDiff.Line(text: #"\old"#, changeType: .removed),
+                    FileDiff.Line(text: #"\new"#, changeType: .added),
+                    FileDiff.Line(text: #"\end{document}"#, changeType: .unchanged),
+                ]),
+            ]),
+        ])
+    }
+
     func testChangeTypeForDeleted() {
         XCTAssertEqual(DiffParser().parse(testDiff)[2].changes, .deleted(deletedLines: [
             "# frozen_string_literal: true",

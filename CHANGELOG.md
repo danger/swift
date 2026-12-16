@@ -13,6 +13,7 @@
 
 ## Master
 
+- Fix: file diffs no longer include git's "No newline at end of file" marker as a line of the file [@sikhunit10][] - [#680](https://github.com/danger/swift/pull/680)
 - Fix: `GitLab.MergeRequest.changesCount` may be `nil` [@nu11waredev][] - [#677](https://github.com/danger/swift/pull/677)
 
 ## 3.23.1
@@ -653,3 +654,4 @@ This release also includes:
 [@tahirmt]: https://github.com/tahirmt
 [@DylanBettermannDD]: https://github.com/DylanBettermannDD
 [@nu11waredev]: https://github.com/nu11waredev
+[@sikhunit10]: https://github.com/sikhunit10
