@@ -204,7 +204,7 @@ jobs:
     steps:
       - uses: actions/checkout@v1
       - name: Danger
-        uses: danger/swift@3.15.0
+        uses: danger/swift@3.23.1
         with:
             args: --failOnErrors --no-publish-check
         env:
@@ -225,7 +225,7 @@ jobs:
     steps:
       - uses: actions/checkout@v1
       - name: Danger
-        uses: docker://ghcr.io/danger/danger-swift:3.15.0
+        uses: docker://ghcr.io/danger/danger-swift:3.23.1
         with:
             args: --failOnErrors --no-publish-check
         env:
